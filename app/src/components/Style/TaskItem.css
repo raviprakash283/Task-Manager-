@@ -1,0 +1,149 @@
+.task-item {
+  padding: 1rem;
+  margin-bottom: 0.75rem;
+  border-radius: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  background: linear-gradient(135deg, #f9fafb 0%, #e5e7eb 100%);
+  width: 100%;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.task-item.dark {
+  background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+  color: #f3f4f6;
+}
+
+.task-dragging {
+  transform: scale(1.05) rotate(1deg);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+  background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);
+}
+
+.task-item.dark.task-dragging {
+  background: linear-gradient(135deg, #4b5563 0%, #6b7280 100%);
+}
+
+.task-content {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex: 1;
+  overflow: hidden;
+}
+
+.task-checkbox {
+  width: 1.5rem;
+  height: 1.5rem;
+  accent-color: #10b981;
+  border-radius: 0.25rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.task-checkbox:hover {
+  transform: scale(1.1);
+}
+
+.task-text {
+  user-select: none;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #111827;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.task-item.dark .task-text {
+  color: #f3f4f6;
+}
+
+.task-completed {
+  text-decoration: line-through;
+  color: #6b7280;
+}
+
+.task-item.dark .task-completed {
+  color: #9ca3af;
+}
+
+.task-delete-btn {
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  background-color: #ef4444;
+  color: white;
+  transition: all 0.2s ease;
+  border: none;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.task-delete-btn:hover {
+  background-color: #dc2626;
+  transform: translateY(-1px);
+}
+
+.task-delete-btn:active {
+  transform: translateY(0);
+}
+
+.task-item.dark .task-delete-btn {
+  background-color: #b91c1c;
+}
+
+.task-item.dark .task-delete-btn:hover {
+  background-color: #991b1b;
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .task-item {
+    padding: 0.75rem;
+    margin-bottom: 0.5rem;
+    border-radius: 0.5rem;
+    max-width: 100%;
+  }
+
+  .task-content {
+    gap: 0.5rem;
+  }
+
+  .task-checkbox {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .task-text {
+    font-size: 0.875rem;
+  }
+
+  .task-delete-btn {
+    padding: 0.375rem 0.75rem;
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .task-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .task-content {
+    width: 100%;
+  }
+
+  .task-delete-btn {
+    align-self: flex-end;
+  }
+}
